@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          python-version: "3.12"
+          activate-environment: fastbt-ci
+          channels: conda-forge
+          channel-priority: strict
+      - name: Install native build dependencies
+        shell: pwsh
+        run: |
+          conda install -n fastbt-ci -y -c conda-forge cmake ninja eigen pybind11
+      - name: Install package
+        shell: pwsh
+        run: |
+          conda run -n fastbt-ci python -m pip install --upgrade pip
+          conda run -n fastbt-ci python -m pip install -e .[test]
+      - name: Run tests
+        shell: pwsh
+        run: |
+          conda run -n fastbt-ci pytest
+          conda run -n fastbt-ci fastbt demo
+          conda run -n fastbt-ci fastbt etf-demo
