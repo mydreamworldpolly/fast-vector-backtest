@@ -18,7 +18,7 @@ jobs:
       - name: Install native build dependencies
         shell: pwsh
         run: |
-          conda install -n fastbt-ci -y -c conda-forge cmake ninja eigen pybind11
+          conda install -n fastbt-ci -y -c conda-forge pip cmake ninja eigen pybind11
       - name: Install package
         shell: pwsh
         run: |
